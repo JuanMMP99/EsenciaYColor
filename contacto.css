@@ -1,0 +1,371 @@
+/* ══════════════════════════════════════════════════════
+   contacto-bootstrap.css — Página de Contacto
+   Versión Bootstrap 5
+══════════════════════════════════════════════════════ */
+
+/* ── Hero ─────────────────────────────────────────────── */
+.cnt-hero {
+  background: var(--crema);
+  overflow: hidden;
+}
+
+.floral-left-small {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+.floral-left-small img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cnt-hero-content {
+  padding: 40px 32px;
+}
+
+.hero-leaf {
+  font-size: 1.3rem;
+  margin-bottom: 6px;
+}
+
+.cnt-hero-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--morado);
+  line-height: 1.1;
+}
+
+.italic-rosa {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--rosa);
+  font-size: 1.4rem;
+  display: block;
+  margin: 6px 0 12px;
+}
+
+.hero-desc {
+  font-size: .9rem;
+  color: #666;
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+/* Channels */
+.cnt-channels {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.channel-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--dark);
+  transition: color .2s;
+}
+
+.channel-item:hover {
+  color: var(--rosa);
+}
+
+.ch-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  background: var(--white);
+}
+
+.channel-item strong {
+  display: block;
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.channel-item span {
+  display: block;
+  font-size: .8rem;
+  color: var(--gray);
+}
+
+.cnt-hero-img {
+  position: relative;
+  height: 100%;
+  min-height: 320px;
+  overflow: hidden;
+}
+
+.cnt-hero-img > img:first-child {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.floral-right-small {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 80px;
+  height: 100%;
+  pointer-events: none;
+}
+
+.floral-right-small img {
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ── Formulario ──────────────────────────────────────── */
+.form-title {
+  font-size: 1.35rem;
+  margin-bottom: 22px;
+}
+
+.form-field {
+  margin-bottom: 14px;
+}
+
+.form-field label {
+  display: block;
+  font-size: .82rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: var(--dark);
+}
+
+.field-input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #d8d0c8;
+  border-radius: 8px;
+  font-size: .88rem;
+  font-family: 'Lato', sans-serif;
+  color: var(--dark);
+  background: #fff;
+  transition: all .2s;
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: var(--rosa);
+  box-shadow: 0 0 0 2px rgba(194, 24, 107, 0.1);
+}
+
+textarea.field-input {
+  resize: vertical;
+}
+
+.btn-send {
+  width: 100%;
+  padding: 13px;
+  background: var(--rosa);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: .95rem;
+  font-weight: 700;
+  font-family: 'Lato', sans-serif;
+  cursor: pointer;
+  transition: background .25s;
+  margin-top: 4px;
+}
+
+.btn-send:hover {
+  background: #a81560;
+}
+
+/* ── Info Contacto ───────────────────────────────────── */
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.info-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  background: var(--crema);
+}
+
+.info-row h4 {
+  font-size: .86rem;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.info-row p {
+  font-size: .84rem;
+  color: #555;
+  margin: 0;
+}
+
+.contact-link {
+  font-size: .84rem;
+  color: var(--rosa);
+  font-weight: 700;
+  transition: color .2s;
+  text-decoration: none;
+}
+
+.contact-link:hover {
+  color: var(--morado);
+}
+
+/* ── Mapa ─────────────────────────────────────────────── */
+.cnt-map {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.cnt-map iframe {
+  display: block;
+}
+
+/* ── FAQ ─────────────────────────────────────────────── */
+.faq-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #fff;
+  height: 100%;
+}
+
+.faq-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  cursor: default;
+}
+
+.faq-ico {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.faq-card-top h4 {
+  font-size: .87rem;
+  flex: 1;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.faq-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: .9rem;
+  color: var(--gray);
+  flex-shrink: 0;
+  transition: color .2s;
+  padding: 0;
+}
+
+.faq-toggle:hover {
+  color: var(--rosa);
+}
+
+.faq-body {
+  display: none;
+  padding: 0 16px 16px;
+}
+
+.faq-body.open {
+  display: block;
+}
+
+.faq-body p {
+  font-size: .85rem;
+  color: #555;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── Responsive ──────────────────────────────────────── */
+@media (max-width: 992px) {
+  .cnt-hero-content h1 {
+    font-size: 2.3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .cnt-hero {
+    text-align: center;
+  }
+  
+  .cnt-hero-img {
+    min-height: 200px;
+  }
+  
+  .cnt-hero-content {
+    padding: 30px 20px;
+  }
+  
+  .cnt-hero-content h1 {
+    font-size: 2rem;
+  }
+  
+  .italic-rosa {
+    font-size: 1.2rem;
+  }
+  
+  .cnt-channels {
+    justify-content: center;
+  }
+  
+  .form-title {
+    text-align: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .cnt-channels {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .channel-item {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .info-row {
+    gap: 12px;
+  }
+  
+  .info-ico {
+    width: 32px;
+    height: 32px;
+    font-size: .9rem;
+  }
+}

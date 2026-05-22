@@ -1,0 +1,260 @@
+/* ══════════════════════════════════════════════════════
+   index-bootstrap.css — Estilos específicos del home
+   Versión Bootstrap 5
+══════════════════════════════════════════════════════ */
+
+/* ── Hero Section ────────────────────────────────────── */
+.hero {
+  background: var(--crema);
+  position: relative;
+  overflow: hidden;
+  min-height: 480px;
+}
+
+.hero-floral-left {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 148px;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.hero-floral-left img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-text h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.1rem;
+  font-weight: 700;
+  color: var(--morado);
+  line-height: 1.08;
+}
+
+.hero-cursiva {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--rosa);
+  font-size: 2.7rem;
+  margin-top: 2px;
+}
+
+.hero-text p {
+  font-size: .97rem;
+  color: #666;
+  margin: 18px 0 28px;
+  max-width: 300px;
+  line-height: 1.65;
+}
+
+.hero-visuals {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 18px;
+  padding-bottom: 0;
+}
+
+.hero-alebrije {
+  flex-shrink: 0;
+  width: 240px;
+  height: 330px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.hero-alebrije img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 24px rgba(0,0,0,.15));
+}
+
+.hero-vase-wrap {
+  width: 150px;
+  height: 200px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.hero-vase-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── Esencia Section ─────────────────────────────────── */
+.esencia-section {
+  background: var(--crema);
+}
+
+.esencia-img-col {
+  position: relative;
+  overflow: hidden;
+  min-height: 420px;
+}
+
+.esencia-img-col > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.esencia-floral {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  width: 130px;
+  pointer-events: none;
+}
+
+.esencia-floral img {
+  width: 100%;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,.2));
+}
+
+.esencia-text-col {
+  padding: 64px 56px;
+}
+
+.esencia-label {
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--teal);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.esencia-title {
+  font-size: 2.1rem;
+  line-height: 1.2;
+  color: var(--dark);
+  margin-bottom: 18px;
+}
+
+.esencia-desc {
+  font-size: .93rem;
+  color: #555;
+  line-height: 1.75;
+  margin-bottom: 28px;
+}
+
+/* ── Instagram Grid ──────────────────────────────────── */
+.instagram-section {
+  padding: 64px 0;
+  background: var(--white);
+}
+
+.ig-item {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  background: var(--crema);
+}
+
+.ig-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .38s ease;
+  display: block;
+}
+
+.ig-item:hover img {
+  transform: scale(1.07);
+}
+
+.ig-hover {
+  position: absolute;
+  inset: 0;
+  background: rgba(75, 30, 77, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  opacity: 0;
+  transition: opacity .3s;
+}
+
+.ig-item:hover .ig-hover {
+  opacity: 1;
+}
+
+/* ── Responsive ──────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .hero-floral-left {
+    width: 100px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-inner {
+    text-align: center;
+  }
+  
+  .hero-text p {
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .hero-visuals {
+    justify-content: center;
+    margin-top: 30px;
+  }
+  
+  .esencia-text-col {
+    padding: 40px 28px;
+    text-align: center;
+  }
+  
+  .hero-floral-left {
+    width: 70px;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-text h1 {
+    font-size: 2.1rem;
+  }
+  
+  .hero-cursiva {
+    font-size: 1.85rem;
+  }
+  
+  .hero-alebrije {
+    width: 160px;
+    height: 220px;
+  }
+  
+  .hero-vase-wrap {
+    width: 100px;
+    height: 140px;
+  }
+  
+  .esencia-title {
+    font-size: 1.6rem;
+  }
+  
+  .hero-floral-left {
+    width: 50px;
+  }
+}

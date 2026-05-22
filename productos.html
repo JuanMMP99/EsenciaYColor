@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Productos – Esencia y Color</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <!-- CSS Personalizados -->
+    <link rel="stylesheet" href="global.css" />
+    <link rel="stylesheet" href="productos.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <div id="site-header"></div>
+
+    <!-- HERO BANNER -->
+    <section class="prod-hero">
+      <div class="container-fluid p-0">
+        <div class="row g-0 align-items-center">
+          <div class="col-md-2 prod-hero-left">
+            <img
+              src="img/floral-left.png"
+              alt=""
+              onerror="this.style.display = 'none'"
+            />
+          </div>
+          <div class="col-md-8 prod-hero-center">
+            <i class="bi bi-flower1 hero-leaf"></i>
+            <h1 class="serif">Productos</h1>
+            <span class="italic-rosa">Piezas únicas, hechas con amor</span>
+            <p class="hero-desc">
+              Descubre nuestra colección de artesanías oaxaqueñas<br />hechas a
+              mano por talentosos artesanos.
+            </p>
+          </div>
+          <div class="col-md-2 prod-hero-right">
+            <img
+              src="img/hero-productos.jpg"
+              alt="Artesanías oaxaqueñas"
+              onerror="this.style.display = 'none'"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="container py-5">
+      <div class="row g-4">
+        <!-- Sidebar filtros -->
+        <div class="col-lg-3">
+          <aside class="sidebar">
+            <h3 class="sidebar-title">
+              <i class="bi bi-funnel-fill me-2"></i> Filtrar por
+            </h3>
+
+            <!-- Búsqueda -->
+            <div class="filter-group">
+              <div class="px-3 pt-2 pb-2">
+                <input
+                  type="text"
+                  id="search-input"
+                  class="field-input"
+                  placeholder="Buscar productos..."
+                />
+              </div>
+            </div>
+
+            <!-- Categorías -->
+            <div class="filter-group">
+              <button class="filter-toggle" onclick="toggleFilter(this)">
+                Categorías
+                <span class="arrow"><i class="bi bi-chevron-down"></i></span>
+              </button>
+              <div class="filter-body open">
+                <ul class="cat-list" id="categorias-list">
+                  <!-- Las categorías se cargan dinámicamente -->
+                </ul>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Grid de productos -->
+        <div class="col-lg-9">
+          <div class="prod-toolbar">
+            <span class="showing" id="resultados-count"
+              >Mostrando 0 productos</span
+            >
+            <select class="sort-select" id="sort-select">
+              <option value="default">Ordenar por: Destacados</option>
+              <option value="price-asc">Precio: menor a mayor</option>
+              <option value="price-desc">Precio: mayor a menor</option>
+            </select>
+          </div>
+
+          <div class="row g-4 products-grid" id="products-grid">
+            <!-- Productos se cargan dinámicamente -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features strip -->
+    <div class="features-strip">
+      <div class="container">
+        <div class="row g-4 features-grid">
+          <div class="col-md-6 col-lg-3 feat-item">
+            <i class="bi bi-hand-sparkles"></i>
+            <div>
+              <h4>Hecho a mano</h4>
+              <p>Piezas únicas elaboradas por artesanos oaxaqueños.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 feat-item">
+            <i class="bi bi-truck"></i>
+            <div>
+              <h4>Envíos seguros</h4>
+              <p>Enviamos a todo México de forma segura.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 feat-item">
+            <i class="bi bi-flower2"></i>
+            <div>
+              <h4>Materiales naturales</h4>
+              <p>Utilizamos materiales de la región.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 feat-item">
+            <i class="bi bi-heart-fill"></i>
+            <div>
+              <h4>Apoya lo local</h4>
+              <p>Tu compra impulsa a familias y comunidades artesanas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div id="site-footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="config.js"></script>
+    <script src="productos.js"></script>
+    <script src="carrito.js"></script>
+    <script src="header-footer.js"></script>
+    <script>
+      let currentCategoria = "todos";
+      let currentSearch = "";
+      let currentSort = "default";
+
+      // Categorías disponibles
+      const categorias = [
+        { id: "todos", nombre: "Todos", icono: "bi-grid" },
+        { id: "alebrijes", nombre: "Alebrijes", icono: "bi-tree" },
+        { id: "ceramica", nombre: "Cerámica", icono: "bi-cup-straw" },
+        { id: "textiles", nombre: "Textiles", icono: "bi-threads" },
+        { id: "decoracion", nombre: "Decoración", icono: "bi-house-heart" },
+      ];
+
+      // Renderizar categorías en sidebar
+      function renderCategorias() {
+        const container = document.getElementById("categorias-list");
+        container.innerHTML = categorias
+          .map(
+            (cat) => `
+      <li>
+        <a href="#" class="cat-link ${currentCategoria === cat.id ? "active" : ""}" data-categoria="${cat.id}">
+          <i class="bi ${cat.icono} me-2"></i> ${cat.nombre}
+        </a>
+      </li>
+    `,
+          )
+          .join("");
+
+        // Eventos de categorías
+        document.querySelectorAll(".cat-link").forEach((link) => {
+          link.addEventListener("click", (e) => {
+            e.preventDefault();
+            currentCategoria = link.dataset.categoria;
+            renderizarProductos();
+            document
+              .querySelectorAll(".cat-link")
+              .forEach((l) => l.classList.remove("active"));
+            link.classList.add("active");
+          });
+        });
+      }
+
+      // Renderizar productos con filtros actuales
+      function renderizarProductos() {
+        let productos = getProductosByCategoria(currentCategoria);
+
+        // Aplicar búsqueda
+        if (currentSearch.trim()) {
+          productos = buscarProductos(currentSearch);
+          // Si hay búsqueda, mantener categoría pero filtrar por búsqueda
+          if (currentCategoria !== "todos") {
+            productos = productos.filter(
+              (p) => p.categoria === currentCategoria,
+            );
+          }
+        }
+
+        // Aplicar ordenamiento
+        if (currentSort === "price-asc") {
+          productos.sort((a, b) => a.precio - b.precio);
+        } else if (currentSort === "price-desc") {
+          productos.sort((a, b) => b.precio - a.precio);
+        }
+
+        // Actualizar contador
+        document.getElementById("resultados-count").textContent =
+          `Mostrando ${productos.length} productos`;
+
+        // Renderizar grid
+        const grid = document.getElementById("products-grid");
+        if (productos.length === 0) {
+          grid.innerHTML = `
+        <div class="col-12 text-center py-5">
+          <i class="bi bi-emoji-frown" style="font-size: 3rem; color: var(--border);"></i>
+          <h4 class="mt-3">No se encontraron productos</h4>
+          <p class="text-secondary">Intenta con otra categoría o búsqueda</p>
+        </div>
+      `;
+          return;
+        }
+
+        grid.innerHTML = productos
+          .map(
+            (producto) => `
+      <div class="col-md-6 col-lg-4">
+        <a href="detalle-producto.html?id=${producto.id}" class="product-card text-decoration-none">
+          <div class="pimg">
+            <img src="${producto.imagen}" alt="${producto.nombre}" loading="lazy">
+          </div>
+          <div class="pinfo">
+            <h3>${producto.nombre}</h3>
+            <div class="pfoot">
+              <span class="price">${producto.precioTexto}</span>
+              <button class="btn-cart-sm" onclick="event.preventDefault(); event.stopPropagation(); agregarAlCarrito({ id: '${producto.id}', nombre: '${producto.nombre.replace(/'/g, "\\'")}', precio: ${producto.precio}, imagen: '${producto.imagen}' }, 1)">
+                <i class="bi bi-cart"></i>
+              </button>
+            </div>
+          </div>
+        </a>
+      </div>
+    `,
+          )
+          .join("");
+      }
+
+      // Toggle filter
+      function toggleFilter(btn) {
+        const body = btn.nextElementSibling;
+        const arrow = btn.querySelector(".arrow i");
+        body.classList.toggle("open");
+        if (body.classList.contains("open")) {
+          arrow.classList.remove("bi-chevron-down");
+          arrow.classList.add("bi-chevron-up");
+        } else {
+          arrow.classList.remove("bi-chevron-up");
+          arrow.classList.add("bi-chevron-down");
+        }
+      }
+
+      // Eventos
+      document.addEventListener("DOMContentLoaded", () => {
+        renderCategorias();
+        renderizarProductos();
+
+        // Búsqueda en tiempo real
+        const searchInput = document.getElementById("search-input");
+        let timeout;
+        searchInput.addEventListener("input", (e) => {
+          clearTimeout(timeout);
+          timeout = setTimeout(() => {
+            currentSearch = e.target.value;
+            renderizarProductos();
+          }, 300);
+        });
+
+        // Ordenamiento
+        document
+          .getElementById("sort-select")
+          .addEventListener("change", (e) => {
+            currentSort = e.target.value;
+            renderizarProductos();
+          });
+      });
+    </script>
+  </body>
+</html>

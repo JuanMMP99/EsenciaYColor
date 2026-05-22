@@ -1,0 +1,203 @@
+/* carrito.css - Estilos para la página del carrito con Bootstrap */
+
+/* Hero */
+.cart-hero {
+  background: var(--crema);
+  padding: 60px 0;
+  text-align: center;
+}
+
+.cart-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  color: var(--morado);
+  margin-bottom: 10px;
+}
+
+.cart-icon {
+  font-size: 3rem;
+  color: var(--rosa);
+  margin-bottom: 15px;
+  display: inline-block;
+}
+
+/* Tabla del carrito */
+.cart-table-container {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  box-shadow: var(--shadow);
+}
+
+.cart-table {
+  width: 100%;
+  min-width: 600px;
+}
+
+.cart-table thead {
+  background: var(--morado);
+  color: white;
+}
+
+.cart-table th {
+  padding: 15px;
+  font-weight: 700;
+}
+
+.cart-table td {
+  padding: 20px 15px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-product-img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.cart-product-name {
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.cart-product-price {
+  font-weight: 600;
+  color: var(--rosa);
+}
+
+/* Control de cantidad */
+.cart-qty-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.cart-qty-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: #f5f0ea;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .2s;
+}
+
+.cart-qty-btn:hover {
+  background: #ede5d8;
+}
+
+.cart-qty-val {
+  width: 44px;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  line-height: 32px;
+}
+
+/* Botón eliminar */
+.btn-remove {
+  background: none;
+  border: none;
+  color: var(--rosa);
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .2s;
+}
+
+.btn-remove:hover {
+  color: #a81560;
+  transform: scale(1.1);
+}
+
+/* Resumen del pedido */
+.cart-summary {
+  background: var(--crema);
+  border-radius: var(--radius);
+  padding: 25px;
+  position: sticky;
+  top: 100px;
+}
+
+.cart-summary h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--morado);
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.summary-row.total {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--rosa);
+  border-bottom: none;
+  padding-top: 15px;
+}
+
+/* Carrito vacío */
+.empty-cart {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.empty-cart-icon {
+  font-size: 5rem;
+  color: var(--border);
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+.empty-cart h3 {
+  font-size: 1.5rem;
+  color: var(--morado);
+  margin-bottom: 15px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cart-hero h1 {
+    font-size: 1.8rem;
+  }
+  
+  .cart-product-img {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .cart-summary {
+    position: static;
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 576px) {
+  .cart-hero {
+    padding: 40px 0;
+  }
+  
+  .cart-table td {
+    padding: 12px 10px;
+  }
+}

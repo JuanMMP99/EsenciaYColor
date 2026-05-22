@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galería – Esencia y Color</title>
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- CSS Personalizados -->
+  <link rel="stylesheet" href="global.css" />
+  <link rel="stylesheet" href="galeria.css" />
+</head>
+<body>
+
+<!-- Header -->
+<div id="site-header"></div>
+
+<!-- ══ HERO BANNER ══════════════════════════════════════ -->
+<section class="gal-hero">
+  <div class="container-fluid p-0">
+    <div class="row g-0 align-items-center">
+      <div class="col-md-2 gal-hero-left">
+        <img src="img/floral-left.png" alt="" onerror="this.style.display='none'" />
+      </div>
+      <div class="col-md-8 gal-hero-center">
+        <i class="bi bi-flower1 hero-leaf"></i>
+        <h1 class="serif">Galería</h1>
+        <span class="italic-rosa">Colores, formas y tradiciones</span>
+        <p class="hero-desc">Conoce más de nuestro trabajo artesanal, cada pieza<br>hecha con amor, dedicación y raíces oaxaqueñas.</p>
+      </div>
+      <div class="col-md-2 gal-hero-right">
+        <img src="img/hero-galeria.jpg" alt="Artesanías Oaxaqueñas"
+             onerror="this.style.display='none'" />
+        <img src="img/floral-right.png" alt="" class="floral-right"
+             onerror="this.style.display='none'" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FILTROS ══════════════════════════════════════════ -->
+<div class="container py-4">
+  <div class="gal-filters">
+    <button class="filt-btn active" onclick="filterGallery('todas', this)">Todas</button>
+    <button class="filt-btn" onclick="filterGallery('alebrijes', this)">Alebrijes</button>
+    <button class="filt-btn" onclick="filterGallery('ceramica', this)">Cerámica</button>
+    <button class="filt-btn" onclick="filterGallery('textiles', this)">Textiles</button>
+    <button class="filt-btn" onclick="filterGallery('bolsas', this)">Bolsas y Accesorios</button>
+    <button class="filt-btn" onclick="filterGallery('decoracion', this)">Decoración</button>
+    <button class="filt-btn" onclick="filterGallery('taller', this)">Taller</button>
+  </div>
+</div>
+
+<!-- ══ GRID ══════════════════════════════════════════════ -->
+<div class="container gal-grid-wrap pb-5">
+  <div class="row g-3 gal-grid" id="gal-grid">
+    
+    <!-- Fila 1 -->
+    <div class="col-md-6 col-lg-3 gal-item" data-cat="alebrijes">
+      <img src="img/gal-alebrije.jpg" alt="Alebrije venado"
+           onerror="this.parentElement.classList.add('no-img');this.style.display='none'" />
+      <div class="gal-overlay"><span>Alebrije venado</span></div>
+    </div>
+
+    <div class="col-md-6 col-lg-3 gal-item" data-cat="taller">
+      <img src="img/gal-artesano.jpg" alt="Artesano pintando"
+           onerror="this.parentElement.classList.add('no-img');this.style.display='none'" />
+      <div class="gal-overlay"><span>Artesano pintando</span></div>
+    </div>
+
+    <div class="col-md-6 col-lg-3 gal-item" data-cat="ceramica">
+      <img src="img/gal-taza.jpg" alt="Taza de barro"
+           onerror="this.parentElement.classList.add('no-img');this.style.display='none'" />
+      <div class="gal-overlay"><span>Taza de barro</span></div>
+    </div>
+
+    <div class="col-md-6 col-lg-3 gal-item" data-cat="textiles">
+      <img src="img/gal-tejido.jpg" alt="Tejido oaxaqueño"
+           onerror="this.parentElement.classList.add('no-img');this.style.display='none'" />
+      <div class="gal-overlay"><span>Tejido oaxaqueño</span></div>
+    </div>
+
+    <!-- Fila 2 -->
+    <div class="col-md-6 col-lg-3 gal-item" data-cat="bolsas">
+      <img src="img/gal-bolsa.jpg" alt="Bolsa tejida"
+           onerror="this.parentElement.classList.add('no-img');this.style.display='none'" />
+      <div class="gal-overlay"><span>Bolsa tejida</span></div>
+    </div>
+
+    <div class="col-md-6 col-lg-3 gal-item" data-cat="ceramica">
+      <img src="img/gal-cuenco.jpg" alt="Cuenco decorado"
+           onerror="this.parentElement.classList.add('no-img');this.style.display='none'" />
+      <div class="gal-overlay"><span>Cuenco decorado</span></div>
+    </div>
+
+    <div class="col-md-6 col-lg-3 gal-item" data-cat="decoracion">
+      <img src="img/gal-cruces.jpg" alt="Cruces decoradas"
+           onerror="this.parentElement.classList.add('no-img');this.style.display='none'" />
+      <div class="gal-overlay"><span>Cruces decoradas</span></div>
+    </div>
+
+    <div class="col-md-6 col-lg-3 gal-item" data-cat="ceramica">
+      <img src="img/gal-florero.jpg" alt="Florero pintado"
+           onerror="this.parentElement.classList.add('no-img');this.style.display='none'" />
+      <div class="gal-overlay"><span>Florero pintado</span></div>
+    </div>
+
+    <!-- Fila 3 -->
+    <div class="col-md-6 col-lg-3 gal-item" data-cat="taller">
+      <img src="img/gal-taller1.jpg" alt="Elaborando pieza"
+           onerror="this.parentElement.classList.add('no-img');this.style.display='none'" />
+      <div class="gal-overlay"><span>Elaborando pieza</span></div>
+    </div>
+
+    <div class="col-md-6 col-lg-3 gal-item" data-cat="taller">
+      <img src="img/gal-taller2.jpg" alt="Jarras en taller"
+           onerror="this.parentElement.classList.add('no-img');this.style.display='none'" />
+      <div class="gal-overlay"><span>Jarras en taller</span></div>
+    </div>
+
+    <div class="col-md-6 col-lg-3 gal-item" data-cat="alebrijes">
+      <img src="img/gal-alebrije2.jpg" alt="Pintando alebrije"
+           onerror="this.parentElement.classList.add('no-img');this.style.display='none'" />
+      <div class="gal-overlay"><span>Pintando alebrije</span></div>
+    </div>
+
+    <div class="col-md-6 col-lg-3 gal-item" data-cat="decoracion">
+      <img src="img/gal-cojin.jpg" alt="Cojín bordado"
+           onerror="this.parentElement.classList.add('no-img');this.style.display='none'" />
+      <div class="gal-overlay"><span>Cojín bordado</span></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div class="lightbox-inner" onclick="event.stopPropagation()">
+    <img id="lb-img" src="" alt="" />
+    <p id="lb-caption"></p>
+    <button class="lb-close" onclick="closeLightbox()"><i class="bi bi-x-lg"></i></button>
+  </div>
+</div>
+
+<!-- ══ CTA NEWSLETTER ════════════════════════════════════ -->
+<section class="gal-cta py-5">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-md-5 cta-left">
+        <div class="cta-icon"><i class="bi bi-flower1"></i></div>
+        <div>
+          <h3 class="serif">¿Te encantó lo que viste?</h3>
+          <p>Descubre nuestras piezas disponibles y lleva<br>un pedacito de Oaxaca a tu hogar.</p>
+        </div>
+      </div>
+      <div class="col-md-7 cta-right">
+        <form class="newsletter-form cta-form">
+          <input type="email" placeholder="Tu correo electrónico" />
+          <button type="submit">Suscribirme <i class="bi bi-flower1"></i></button>
+        </form>
+        <p class="cta-sub">Recibe novedades, lanzamientos y promociones exclusivas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="config.js"></script>
+<script src="header-footer.js"></script>
+<script>
+// Filter
+function filterGallery(cat, btn) {
+  document.querySelectorAll('.filt-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.gal-item').forEach(item => {
+    if (cat === 'todas' || item.dataset.cat === cat) {
+      item.style.display = '';
+      item.style.animation = 'fadeIn .35s ease';
+    } else {
+      item.style.display = 'none';
+    }
+  });
+}
+
+// Lightbox
+document.querySelectorAll('.gal-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const img = item.querySelector('img');
+    const cap = item.querySelector('.gal-overlay span');
+    if (!img) return;
+    document.getElementById('lb-img').src = img.src;
+    document.getElementById('lb-caption').textContent = cap ? cap.textContent : '';
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+});
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => { 
+  if (e.key === 'Escape') closeLightbox(); 
+});
+</script>
+</body>
+</html>

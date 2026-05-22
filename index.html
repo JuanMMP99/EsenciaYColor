@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Esencia y Color – Artesanías Oaxaqueñas</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <!-- CSS Personalizados -->
+  <link rel="stylesheet" href="global.css" />
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div id="site-header"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-floral-left">
+      <img src="img/floral-left.png" alt="" onerror="this.style.display = 'none'" />
+    </div>
+    <div class="container hero-inner">
+      <div class="row align-items-center min-vh-50 py-5">
+        <div class="col-lg-6 hero-text">
+          <h1 class="serif">
+            Artesanías
+            <span class="hero-cursiva">con alma y tradición</span>
+          </h1>
+          <p>Piezas únicas hechas a mano por artesanos oaxaqueños.</p>
+          <a href="productos.html" class="btn-primary-custom">
+            <i class="bi bi-flower1"></i> Ver productos
+          </a>
+        </div>
+        <div class="col-lg-6 hero-visuals">
+          <div class="hero-alebrije">
+            <img src="img/alebrije-hero.png" alt="Alebrije Venado" />
+          </div>
+          <div class="hero-vase-wrap">
+            <img src="img/vaso-hero.jpg" alt="Jarrón decorativo" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+   <!-- PRODUCTOS DESTACADOS (dinámico) -->
+  <section class="productos-section py-5">
+    <div class="container">
+      <div class="sec-header">
+        <div class="leaf-row">
+          <i class="bi bi-flower1"></i>
+          <h2 class="serif">Productos destacados</h2>
+          <i class="bi bi-flower1"></i>
+        </div>
+        <p>Hechos a mano con amor desde Oaxaca</p>
+      </div>
+
+      <div class="row g-4" id="productos-destacados">
+        <!-- Los productos se cargarán dinámicamente con JS -->
+      </div>
+
+      <div class="text-center mt-5">
+        <a href="productos.html" class="btn-outline-custom">
+          <i class="bi bi-flower1"></i> Ver todos los productos
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUESTRA ESENCIA -->
+  <section class="esencia-section">
+    <div class="container-fluid p-0">
+      <div class="row g-0">
+        <div class="col-md-6 esencia-img-col">
+          <img src="img/artesano-manos.jpg" alt="Artesano elaborando pieza" />
+          <div class="esencia-floral">
+            <img src="img/floral-overlay.png" alt="" />
+          </div>
+        </div>
+        <div class="col-md-6 esencia-text-col">
+          <span class="esencia-label">Nuestra esencia</span>
+          <h2 class="serif esencia-title">Artesanía que cuenta historias</h2>
+          <p class="esencia-desc">
+            En <strong>Esencia y Color</span>, cada pieza es creada por
+            manos oaxaqueñas que plasman su cultura, tradición y pasión en
+            cada detalle. Más que artesanías, creamos conexiones que preservan
+            nuestras raíces.
+          </p>
+          <a href="nosotros.html" class="btn-teal-custom">
+            <i class="bi bi-flower1"></i> Conócenos
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES STRIP -->
+  <div class="features-strip">
+    <div class="container">
+      <div class="row g-4 features-grid">
+        <div class="col-md-6 col-lg-3 feat-item">
+          <i class="bi bi-hand-sparkles"></i>
+          <div><h4>Hecho a mano</h4><p>Piezas únicas elaboradas por artesanos oaxaqueños.</p></div>
+        </div>
+        <div class="col-md-6 col-lg-3 feat-item">
+          <i class="bi bi-truck"></i>
+          <div><h4>Envíos seguros</h4><p>Enviamos a todo México de forma segura.</p></div>
+        </div>
+        <div class="col-md-6 col-lg-3 feat-item">
+          <i class="bi bi-flower2"></i>
+          <div><h4>Materiales naturales</h4><p>Utilizamos materiales de la región.</p></div>
+        </div>
+        <div class="col-md-6 col-lg-3 feat-item">
+          <i class="bi bi-heart-fill"></i>
+          <div><h4>Apoya lo local</h4><p>Tu compra impulsa a familias y comunidades artesanas.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALERÍA INSTAGRAM -->
+  <section class="instagram-section">
+    <div class="container">
+      <div class="sec-header">
+        <div class="leaf-row">
+          <i class="bi bi-flower1"></i>
+          <h2 class="serif">Así luce nuestra artesanía</h2>
+          <i class="bi bi-flower1"></i>
+        </div>
+        <p id="ig-subtext">Síguenos en Instagram @esenciaycolor.oax</p>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-4 col-lg-2 ig-item">
+          <img src="img/gal-bolsa.jpg" alt="Bolsa artesanal" />
+          <div class="ig-hover"><i class="bi bi-camera-fill"></i></div>
+        </div>
+        <div class="col-md-4 col-lg-2 ig-item">
+          <img src="img/gal-florero.jpg" alt="Florero pintado" />
+          <div class="ig-hover"><i class="bi bi-camera-fill"></i></div>
+        </div>
+        <div class="col-md-4 col-lg-2 ig-item">
+          <img src="img/gal-alebrije.jpg" alt="Alebrije" />
+          <div class="ig-hover"><i class="bi bi-camera-fill"></i></div>
+        </div>
+        <div class="col-md-4 col-lg-2 ig-item">
+          <img src="img/gal-tejido.jpg" alt="Tejido" />
+          <div class="ig-hover"><i class="bi bi-camera-fill"></i></div>
+        </div>
+        <div class="col-md-4 col-lg-2 ig-item">
+          <img src="img/gal-taza.jpg" alt="Taza decorada" />
+          <div class="ig-hover"><i class="bi bi-camera-fill"></i></div>
+        </div>
+        <div class="col-md-4 col-lg-2 ig-item">
+          <img src="img/gal-cuenco.jpg" alt="Cuenco decorado" />
+          <div class="ig-hover"><i class="bi bi-camera-fill"></i></div>
+        </div>
+      </div>
+      <div class="text-center mt-4">
+        <a id="ig-link" href="#" target="_blank" class="btn-outline-custom">
+          <i class="bi bi-camera-fill"></i> Ver más en Instagram
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div id="site-footer"></div>
+
+   <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="config.js"></script>
+  <script src="productos.js"></script>
+  <script src="carrito.js"></script>
+  <script src="header-footer.js"></script>
+  <script>
+    // Cargar productos destacados al inicio
+    document.addEventListener('DOMContentLoaded', () => {
+      const destacados = getProductosDestacados(4);
+      renderProductGrid('productos-destacados', destacados);
+      
+      // Instagram link
+      const igLink = document.getElementById('ig-link');
+      if (igLink && typeof SITE !== 'undefined') {
+        igLink.href = SITE.instagramUrl;
+      }
+    });
+  </script>
+</body>
+</html>

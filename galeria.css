@@ -1,0 +1,358 @@
+/* ══════════════════════════════════════════════════════
+   galeria-bootstrap.css — Página de Galería
+   Versión Bootstrap 5
+══════════════════════════════════════════════════════ */
+
+/* ── Hero ─────────────────────────────────────────────── */
+.gal-hero {
+  background: var(--crema);
+  overflow: hidden;
+}
+
+.gal-hero-left {
+  height: 100%;
+  overflow: hidden;
+}
+
+.gal-hero-left img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.gal-hero-center {
+  text-align: center;
+  padding: 40px 24px;
+}
+
+.hero-leaf {
+  font-size: 1.3rem;
+  margin-bottom: 6px;
+}
+
+.gal-hero-center h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.2rem;
+  font-weight: 700;
+  color: var(--morado);
+  line-height: 1.1;
+}
+
+.italic-rosa {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--rosa);
+  font-size: 1.5rem;
+  display: block;
+  margin: 6px 0 10px;
+}
+
+.hero-desc {
+  font-size: .92rem;
+  color: #666;
+  line-height: 1.65;
+}
+
+.gal-hero-right {
+  position: relative;
+  height: 100%;
+  min-height: 270px;
+  overflow: hidden;
+}
+
+.gal-hero-right img:first-child {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.floral-right {
+  position: absolute !important;
+  right: 0;
+  top: 0;
+  width: 80px;
+  height: 100%;
+  object-fit: contain !important;
+}
+
+/* ── Filtros ──────────────────────────────────────────── */
+.gal-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.filt-btn {
+  padding: 9px 20px;
+  border-radius: 30px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  color: var(--dark);
+  font-size: .86rem;
+  font-weight: 700;
+  font-family: 'Lato', sans-serif;
+  cursor: pointer;
+  transition: all .2s;
+}
+
+.filt-btn:hover {
+  border-color: var(--rosa);
+  color: var(--rosa);
+}
+
+.filt-btn.active {
+  background: var(--rosa);
+  color: #fff;
+  border-color: var(--rosa);
+}
+
+/* ── Gallery Grid ─────────────────────────────────────── */
+.gal-item {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--crema);
+  aspect-ratio: 1;
+}
+
+.gal-item.no-img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gal-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease;
+  display: block;
+}
+
+.gal-item:hover img {
+  transform: scale(1.06);
+}
+
+.gal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(75, 30, 77, 0.55);
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+  opacity: 0;
+  transition: opacity .3s;
+}
+
+.gal-item:hover .gal-overlay {
+  opacity: 1;
+}
+
+.gal-overlay span {
+  color: #fff;
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ── Lightbox ─────────────────────────────────────────── */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(0,0,0,.85);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox-inner {
+  position: relative;
+  max-width: 800px;
+  width: 100%;
+  text-align: center;
+}
+
+.lightbox-inner img {
+  max-height: 80vh;
+  width: auto;
+  max-width: 100%;
+  border-radius: 10px;
+}
+
+#lb-caption {
+  color: #fff;
+  font-size: .9rem;
+  margin-top: 12px;
+}
+
+.lb-close {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--rosa);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .2s;
+}
+
+.lb-close:hover {
+  transform: scale(1.1);
+}
+
+/* ── CTA Newsletter ───────────────────────────────────── */
+.gal-cta {
+  background: var(--crema);
+}
+
+.cta-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cta-icon {
+  font-size: 2rem;
+}
+
+.cta-left h3 {
+  font-size: 1.2rem;
+  margin-bottom: 4px;
+}
+
+.cta-left p {
+  font-size: .87rem;
+  color: #666;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.cta-form {
+  display: flex;
+  gap: 8px;
+}
+
+.cta-form input {
+  flex: 1;
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  font-size: .85rem;
+  font-family: inherit;
+  transition: all .2s;
+}
+
+.cta-form input:focus {
+  outline: none;
+  border-color: var(--rosa);
+  box-shadow: 0 0 0 2px rgba(194, 24, 107, 0.1);
+}
+
+.cta-form button {
+  background: var(--rosa);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 18px;
+  font-size: .85rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+  transition: background .2s;
+}
+
+.cta-form button:hover {
+  background: #a81560;
+}
+
+.cta-sub {
+  font-size: .77rem;
+  color: var(--gray);
+  margin-top: 7px;
+}
+
+/* ── Responsive ──────────────────────────────────────── */
+@media (max-width: 992px) {
+  .gal-hero-center h1 {
+    font-size: 2.5rem;
+  }
+  
+  .italic-rosa {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .gal-hero-center {
+    padding: 30px 20px;
+  }
+  
+  .gal-hero-center h1 {
+    font-size: 2rem;
+  }
+  
+  .gal-filters {
+    gap: 8px;
+  }
+  
+  .filt-btn {
+    padding: 7px 16px;
+    font-size: .8rem;
+  }
+  
+  .cta-left {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .cta-form {
+    flex-direction: column;
+  }
+  
+  .cta-form button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .gal-hero-center h1 {
+    font-size: 1.8rem;
+  }
+  
+  .hero-desc {
+    font-size: .85rem;
+  }
+  
+  .gal-overlay span {
+    font-size: .75rem;
+  }
+  
+  .gal-cta {
+    text-align: center;
+  }
+}

@@ -1,0 +1,415 @@
+/* ══════════════════════════════════════════════════════
+   detalle-producto-bootstrap.css — Página de Detalle de Producto
+   Versión Bootstrap 5
+══════════════════════════════════════════════════════ */
+
+/* ── Galería ─────────────────────────────────────────── */
+.main-img-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+  background: var(--crema);
+  aspect-ratio: 1 / 1.05;
+}
+
+.main-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.img-placeholder-main {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #bbb;
+  font-size: .85rem;
+  min-height: 360px;
+}
+
+.zoom-btn {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.85);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .2s;
+  z-index: 10;
+}
+
+.zoom-btn:hover {
+  background: var(--white);
+}
+
+.thumbs-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.thumb-nav {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: #fff;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .2s;
+}
+
+.thumb-nav:hover {
+  background: var(--crema);
+}
+
+.thumbs-track {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  flex: 1;
+  scroll-behavior: smooth;
+}
+
+.thumb {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--crema);
+  transition: border-color .2s;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumb.active,
+.thumb:hover {
+  border-color: var(--rosa);
+}
+
+/* ── Info Producto ───────────────────────────────────── */
+.det-category {
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--rosa);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.det-title {
+  font-size: 1.9rem;
+  line-height: 1.2;
+  color: var(--dark);
+  margin-bottom: 14px;
+}
+
+.det-price {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 14px;
+}
+
+.det-desc {
+  font-size: .9rem;
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.det-badges {
+  list-style: none;
+  margin-bottom: 20px;
+  padding: 0;
+}
+
+.det-badges li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: .88rem;
+  margin: 8px 0;
+}
+
+.det-badges li i {
+  width: 26px;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+/* ── Cantidad ────────────────────────────────────────── */
+.qty-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.qty-label {
+  font-size: .88rem;
+  font-weight: 700;
+}
+
+.qty-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.qty-btn {
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: #f5f0ea;
+  font-size: 1.1rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background .2s;
+}
+
+.qty-btn:hover {
+  background: #ede5d8;
+}
+
+.qty-val {
+  width: 44px;
+  text-align: center;
+  font-size: .95rem;
+  font-weight: 700;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  line-height: 34px;
+}
+
+/* ── Acciones ────────────────────────────────────────── */
+.det-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.btn-add-cart {
+  flex: 1;
+  background: var(--rosa);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 20px;
+  font-size: .95rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background .25s;
+}
+
+.btn-add-cart:hover {
+  background: #a81560;
+}
+
+.btn-wish {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .2s;
+}
+
+.btn-wish:hover {
+  border-color: var(--rosa);
+}
+
+.secure-badge {
+  font-size: .82rem;
+  color: var(--verde);
+  font-weight: 700;
+  margin-top: 10px;
+  display: inline-block;
+}
+
+/* ── Tabs ────────────────────────────────────────────── */
+.det-tabs-section {
+  border-bottom: 1px solid var(--border);
+}
+
+.tabs-nav {
+  display: flex;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 0;
+  gap: 0;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  padding: 12px 24px;
+  border: none;
+  background: none;
+  font-family: 'Lato', sans-serif;
+  font-size: .9rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--gray);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: all .2s;
+}
+
+.tab-btn:hover {
+  color: var(--rosa);
+}
+
+.tab-btn.active {
+  color: var(--rosa);
+  border-bottom-color: var(--rosa);
+}
+
+.tabs-content-wrap {
+  padding: 28px 0 0;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.tab-text p {
+  font-size: .9rem;
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
+
+.detail-list {
+  list-style: none;
+  margin-top: 14px;
+  padding: 0;
+}
+
+.detail-list li {
+  font-size: .88rem;
+  color: #444;
+  margin: 7px 0;
+}
+
+.detail-list li i {
+  color: var(--verde);
+  margin-right: 8px;
+}
+
+.tab-img {
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--crema);
+  margin-top: 20px;
+}
+
+.tab-img img {
+  width: 100%;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+/* ── Productos Relacionados ──────────────────────────── */
+.related-section {
+  background: var(--white);
+}
+
+/* ── Responsive ──────────────────────────────────────── */
+@media (max-width: 992px) {
+  .det-title {
+    font-size: 1.7rem;
+  }
+  
+  .tabs-nav {
+    justify-content: center;
+  }
+  
+  .tab-btn {
+    padding: 10px 16px;
+    font-size: .85rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .det-title {
+    font-size: 1.5rem;
+  }
+  
+  .det-price {
+    font-size: 1.2rem;
+  }
+  
+  .det-actions {
+    flex-wrap: wrap;
+  }
+  
+  .btn-wish {
+    width: 100%;
+  }
+  
+  .tabs-nav {
+    flex-wrap: wrap;
+  }
+  
+  .tab-btn {
+    flex: 1;
+    text-align: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .thumbs-track {
+    gap: 6px;
+  }
+  
+  .thumb {
+    width: 55px;
+    height: 55px;
+  }
+  
+  .qty-row {
+    justify-content: space-between;
+  }
+  
+  .det-badges li {
+    font-size: .82rem;
+  }
+}
